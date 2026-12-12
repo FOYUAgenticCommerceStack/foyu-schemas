@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Discount.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "amountMinor"
+  ],
+  "properties": {
+    "id": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "code": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "label": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "amountMinor": {
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "type": "integer"
+    },
+    "automatic": {
+      "type": "boolean"
+    },
+    "method": {
+      "maxLength": 32,
+      "type": "string"
+    },
+    "priority": {
+      "type": "integer"
+    },
+    "percentOff": {
+      "minimum": 0,
+      "maximum": 100,
+      "type": "number"
+    },
+    "startsAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "endsAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "allocations": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "path",
+          "amountMinor"
+        ],
+        "properties": {
+          "path": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "amountMinor": {
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "type": "integer"
+          }
+        }
+      }
+    }
+  },
+  "title": "Discount",
+  "x-foyu-version": "canonical/1.0"
+}

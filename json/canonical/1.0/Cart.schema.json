@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Cart.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "id",
+    "merchantId",
+    "currency",
+    "lines",
+    "totals"
+  ],
+  "properties": {
+    "id": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "merchantId": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "type": "string"
+    },
+    "lines": {
+      "minItems": 1,
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "$ref": "CartLine.schema.json"
+      }
+    },
+    "totals": {
+      "minItems": 1,
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "$ref": "TotalLine.schema.json"
+      }
+    },
+    "discounts": {
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "codes": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "maxLength": 128,
+            "type": "string"
+          }
+        },
+        "applied": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "$ref": "Discount.schema.json"
+          }
+        },
+        "rejected": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "code",
+              "reason"
+            ],
+            "properties": {
+              "code": {
+                "maxLength": 128,
+                "type": "string"
+              },
+              "reason": {
+                "maxLength": 64,
+                "type": "string"
+              },
+              "message": {
+                "$ref": "UntrustedText.schema.json"
+              }
+            }
+          }
+        }
+      }
+    },
+    "fulfilment": {
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "destination": {
+          "$ref": "Address.schema.json"
+        },
+        "options": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "$ref": "FulfilmentOption.schema.json"
+          }
+        },
+        "groups": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "$ref": "FulfilmentGroup.schema.json"
+          }
+        },
+        "selected": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "optionId"
+            ],
+            "properties": {
+              "optionId": {
+                "minLength": 1,
+                "maxLength": 256,
+                "type": "string"
+              },
+              "lineIds": {
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "type": "string"
+                }
+              },
+              "type": {
+                "maxLength": 32,
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "buyer": {
+      "$ref": "Buyer.schema.json"
+    },
+    "locale": {
+      "maxLength": 35,
+      "type": "string"
+    },
+    "presentmentCurrency": {
+      "pattern": "^[A-Z]{3}$",
+      "type": "string"
+    },
+    "exchangeRate": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "rate",
+        "at"
+      ],
+      "properties": {
+        "rate": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      }
+    },
+    "quote": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "maxLength": 256,
+          "type": "string"
+        },
+        "expiresAt": {
+          "format": "date-time",
+          "type": "string"
+        }
+      }
+    },
+    "business": {
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "purchaseOrderNumber": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "paymentTerms": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "dueDate": {
+          "maxLength": 32,
+          "type": "string"
+        },
+        "approvalRequired": {
+          "type": "boolean"
+        }
+      }
+    },
+    "expiresAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "links": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "$ref": "Link.schema.json"
+      }
+    },
+    "policies": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "$ref": "Policy.schema.json"
+      }
+    },
+    "notices": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "$ref": "Notice.schema.json"
+      }
+    },
+    "shopperActions": {
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "$ref": "ShopperAction.schema.json"
+      }
+    },
+    "extensions": {
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "$ref": "Extension.schema.json"
+      }
+    }
+  },
+  "title": "Cart",
+  "x-foyu-version": "canonical/1.0"
+}

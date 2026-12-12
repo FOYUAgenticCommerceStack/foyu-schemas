@@ -1,0 +1,5 @@
+{ "name": "authenticity-check", "developer": "did:web:dev.example",
+  "inputs": {"offer": "Offer", "images": "optional"}, "result": {"verdict":
+  ["authentic","counterfeit","uncertain"], "evidence": "url[]"},
+  "price_per_result": {"value": 0.50, "currency": "USD", "charged_on": ["authentic",
+  "counterfeit"]}, "certifications": ["eval:offer-extraction>=0.95", "security:v1"] }

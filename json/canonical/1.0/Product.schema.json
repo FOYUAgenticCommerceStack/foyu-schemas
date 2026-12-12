@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Product.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "id",
+    "merchantId",
+    "title",
+    "categories",
+    "media",
+    "options",
+    "claims",
+    "offers"
+  ],
+  "properties": {
+    "id": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "merchantId": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 512,
+      "type": "string"
+    },
+    "description": {
+      "$ref": "UntrustedText.schema.json"
+    },
+    "url": {
+      "format": "uri",
+      "maxLength": 4096,
+      "type": "string"
+    },
+    "handle": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "brand": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "categories": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "$ref": "Category.schema.json"
+      }
+    },
+    "tags": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "maxLength": 64,
+        "type": "string"
+      }
+    },
+    "media": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "$ref": "Media.schema.json"
+      }
+    },
+    "options": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "values"
+        ],
+        "properties": {
+          "name": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "values": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "label"
+              ],
+              "properties": {
+                "id": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "label": {
+                  "maxLength": 256,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rating": {
+      "$ref": "Rating.schema.json"
+    },
+    "priceRange": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "$ref": "Money.schema.json"
+        },
+        "max": {
+          "$ref": "Money.schema.json"
+        }
+      }
+    },
+    "listPriceRange": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "$ref": "Money.schema.json"
+        },
+        "max": {
+          "$ref": "Money.schema.json"
+        }
+      }
+    },
+    "claims": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "$ref": "Claim.schema.json"
+      }
+    },
+    "offers": {
+      "maxItems": 500,
+      "type": "array",
+      "items": {
+        "$ref": "Offer.schema.json"
+      }
+    },
+    "extensions": {
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "$ref": "Extension.schema.json"
+      }
+    }
+  },
+  "title": "Product",
+  "x-foyu-version": "canonical/1.0"
+}

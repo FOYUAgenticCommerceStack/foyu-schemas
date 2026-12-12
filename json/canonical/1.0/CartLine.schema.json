@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/CartLine.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "id",
+    "sku",
+    "title",
+    "quantity",
+    "unitPriceMinor",
+    "totals"
+  ],
+  "properties": {
+    "id": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "sku": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "offerId": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "productId": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "parentId": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 512,
+      "type": "string"
+    },
+    "description": {
+      "$ref": "UntrustedText.schema.json"
+    },
+    "quantity": {
+      "minimum": 1,
+      "maximum": 10000,
+      "type": "integer"
+    },
+    "unitPriceMinor": {
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "type": "integer"
+    },
+    "unitPrice": {
+      "$ref": "UnitPrice.schema.json"
+    },
+    "quantityUnit": {
+      "$ref": "QuantityUnit.schema.json"
+    },
+    "imageUrl": {
+      "format": "uri",
+      "maxLength": 4096,
+      "type": "string"
+    },
+    "url": {
+      "format": "uri",
+      "maxLength": 4096,
+      "type": "string"
+    },
+    "category": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "options": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "value": {
+            "maxLength": 256,
+            "type": "string"
+          }
+        }
+      }
+    },
+    "attributes": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "value": {
+            "maxLength": 512,
+            "type": "string"
+          }
+        }
+      }
+    },
+    "totals": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "$ref": "TotalLine.schema.json"
+      }
+    },
+    "discounts": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "$ref": "Discount.schema.json"
+      }
+    },
+    "taxExempt": {
+      "type": "boolean"
+    },
+    "taxExemptReason": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "availability": {
+      "$ref": "Availability.schema.json"
+    },
+    "maxQuantityPerOrder": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "seller": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "disclosures": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "content"
+        ],
+        "properties": {
+          "type": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "content": {
+            "$ref": "UntrustedText.schema.json"
+          }
+        }
+      }
+    },
+    "weight": {
+      "$ref": "Measure.schema.json"
+    },
+    "dimensions": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "length",
+        "width",
+        "height",
+        "unit"
+      ],
+      "properties": {
+        "length": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "unit": {
+          "maxLength": 8,
+          "type": "string"
+        }
+      }
+    },
+    "tags": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "maxLength": 64,
+        "type": "string"
+      }
+    },
+    "fulfillableOn": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "extensions": {
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "$ref": "Extension.schema.json"
+      }
+    }
+  },
+  "title": "CartLine",
+  "x-foyu-version": "canonical/1.0"
+}

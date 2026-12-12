@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/QuantityUnit.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "unit"
+  ],
+  "properties": {
+    "unit": {
+      "maxLength": 32,
+      "type": "string"
+    },
+    "increment": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "scale": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "title": "QuantityUnit",
+  "x-foyu-version": "canonical/1.0"
+}

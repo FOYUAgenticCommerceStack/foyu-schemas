@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Fulfilment.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "status",
+    "lines",
+    "events"
+  ],
+  "properties": {
+    "id": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "type": {
+      "anyOf": [
+        {
+          "const": "shipping",
+          "type": "string"
+        },
+        {
+          "const": "pickup",
+          "type": "string"
+        },
+        {
+          "const": "local_delivery",
+          "type": "string"
+        },
+        {
+          "const": "digital",
+          "type": "string"
+        }
+      ]
+    },
+    "status": {
+      "maxLength": 32,
+      "type": "string"
+    },
+    "carrier": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "trackingNumber": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "trackingUrl": {
+      "format": "uri",
+      "maxLength": 4096,
+      "type": "string"
+    },
+    "description": {
+      "$ref": "UntrustedText.schema.json"
+    },
+    "destination": {
+      "$ref": "Address.schema.json"
+    },
+    "lines": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "quantity"
+        ],
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "maxLength": 256,
+            "type": "string"
+          },
+          "quantity": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "estimatedDelivery": {
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "earliest": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "latest": {
+          "format": "date-time",
+          "type": "string"
+        }
+      }
+    },
+    "fulfillableOn": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "digital": {
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "accessUrl": {
+          "format": "uri",
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "expiresAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "hasLicenseKey": {
+          "type": "boolean"
+        }
+      }
+    },
+    "events": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "occurredAt"
+        ],
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "maxLength": 256,
+            "type": "string"
+          },
+          "type": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "occurredAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "description": {
+            "$ref": "UntrustedText.schema.json"
+          },
+          "location": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "carrier": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "trackingNumber": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "trackingUrl": {
+            "format": "uri",
+            "maxLength": 4096,
+            "type": "string"
+          },
+          "lines": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "id",
+                "quantity"
+              ],
+              "properties": {
+                "id": {
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                "quantity": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "title": "Fulfilment",
+  "x-foyu-version": "canonical/1.0"
+}

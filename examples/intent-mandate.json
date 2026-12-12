@@ -1,0 +1,5 @@
+{ "type": "IntentMandate", "id": "im_7Q2example", "principal": "did:foyu:shopper:example",
+  "agent": "did:foyu:agent:shopper-default", "scope": {"categories": ["footwear"],
+  "max_amount": {"value": 180.00, "currency": "SGD"}, "merchants": "any_certified",
+  "expires": "2027-06-12T23:59:00+08:00"}, "approval": {"auto_approve_below": 0},
+  "proof": {"type": "DataIntegrityProof", "verificationMethod": "did:foyu:shopper:example#passkey-1"} }

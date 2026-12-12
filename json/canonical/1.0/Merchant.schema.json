@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Merchant.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "currencies",
+    "categories"
+  ],
+  "properties": {
+    "id": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "url": {
+      "format": "uri",
+      "maxLength": 4096,
+      "type": "string"
+    },
+    "country": {
+      "pattern": "^[A-Z]{2}$",
+      "type": "string"
+    },
+    "currencies": {
+      "minItems": 1,
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "pattern": "^[A-Z]{3}$",
+        "type": "string"
+      }
+    },
+    "categories": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "maxLength": 128,
+        "type": "string"
+      }
+    },
+    "shipsTo": {
+      "maxItems": 250,
+      "type": "array",
+      "items": {
+        "pattern": "^[A-Z]{2}$",
+        "type": "string"
+      }
+    },
+    "links": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "$ref": "Link.schema.json"
+      }
+    },
+    "policies": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "$ref": "Policy.schema.json"
+      }
+    },
+    "support": {
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "email": {
+          "maxLength": 320,
+          "type": "string"
+        },
+        "phone": {
+          "maxLength": 32,
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "hours": {
+          "maxLength": 256,
+          "type": "string"
+        }
+      }
+    },
+    "payAccountRef": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "extensions": {
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "$ref": "Extension.schema.json"
+      }
+    }
+  },
+  "title": "Merchant",
+  "x-foyu-version": "canonical/1.0"
+}

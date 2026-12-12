@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/money.schema.json",
+  "title": "Money",
+  "description": "An amount in a currency. Used for price, max_amount and price_per_result.",
+  "type": "object",
+  "required": ["value", "currency"],
+  "properties": {
+    "value": { "type": "number", "minimum": 0 },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$", "description": "ISO 4217 code, e.g. SGD, USD" }
+  },
+  "additionalProperties": false
+}

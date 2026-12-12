@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/UntrustedText.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "untrusted"
+  ],
+  "properties": {
+    "plain": {
+      "maxLength": 20000,
+      "type": "string"
+    },
+    "html": {
+      "maxLength": 50000,
+      "type": "string"
+    },
+    "markdown": {
+      "maxLength": 20000,
+      "type": "string"
+    },
+    "untrusted": {
+      "const": true,
+      "type": "boolean"
+    }
+  },
+  "title": "UntrustedText",
+  "x-foyu-version": "canonical/1.0"
+}

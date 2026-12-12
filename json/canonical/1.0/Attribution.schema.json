@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Attribution.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "protocol",
+    "protocolVersion",
+    "adapter",
+    "agentId"
+  ],
+  "properties": {
+    "protocol": {
+      "$ref": "Protocol.schema.json"
+    },
+    "protocolVersion": {
+      "maxLength": 32,
+      "type": "string"
+    },
+    "adapter": {
+      "maxLength": 64,
+      "type": "string"
+    },
+    "agentId": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "assistant": {
+      "maxLength": 64,
+      "type": "string"
+    },
+    "source": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "campaign": {
+      "maxLength": 256,
+      "type": "string"
+    }
+  },
+  "title": "Attribution",
+  "x-foyu-version": "canonical/1.0"
+}

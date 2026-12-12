@@ -1,0 +1,5 @@
+{ "type": "Offer", "merchant": "did:web:store.example", "sku": "RUN-43-BLU",
+  "price": {"value": 159.00, "currency": "SGD"}, "stock": 7,
+  "delivery": {"area": "SG-01", "earliest": "2027-06-10", "latest": "2027-06-11"},
+  "returns": {"days": 30, "free": true}, "attestations": ["att:authentic:example"],
+  "valid_until": "2027-06-09T18:00:00+08:00", "signature": "example-signature" }

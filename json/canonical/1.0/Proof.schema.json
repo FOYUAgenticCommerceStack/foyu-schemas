@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Proof.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "id",
+    "orderId",
+    "kind",
+    "issuer",
+    "issuedAt",
+    "hash"
+  ],
+  "properties": {
+    "id": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "orderId": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "const": "policy_decision",
+          "type": "string"
+        },
+        {
+          "const": "payment_authorisation",
+          "type": "string"
+        },
+        {
+          "const": "checkout_receipt",
+          "type": "string"
+        },
+        {
+          "const": "payment_receipt",
+          "type": "string"
+        },
+        {
+          "const": "delivery",
+          "type": "string"
+        },
+        {
+          "const": "refund",
+          "type": "string"
+        }
+      ]
+    },
+    "issuer": {
+      "maxLength": 512,
+      "type": "string"
+    },
+    "issuedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "reference": {
+      "maxLength": 512,
+      "type": "string"
+    },
+    "status": {
+      "maxLength": 32,
+      "type": "string"
+    },
+    "hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "raw": {
+      "maxLength": 65536,
+      "type": "string"
+    }
+  },
+  "title": "Proof",
+  "x-foyu-version": "canonical/1.0"
+}

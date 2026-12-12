@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Buyer.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "properties": {
+    "firstName": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "lastName": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "fullName": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "email": {
+      "maxLength": 320,
+      "type": "string"
+    },
+    "phone": {
+      "maxLength": 32,
+      "type": "string"
+    },
+    "accountType": {
+      "anyOf": [
+        {
+          "const": "guest",
+          "type": "string"
+        },
+        {
+          "const": "registered",
+          "type": "string"
+        },
+        {
+          "const": "business",
+          "type": "string"
+        }
+      ]
+    },
+    "customerRef": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "authenticated": {
+      "type": "boolean"
+    },
+    "company": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "maxLength": 256,
+          "type": "string"
+        },
+        "taxId": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "department": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "costCenter": {
+          "maxLength": 128,
+          "type": "string"
+        }
+      }
+    },
+    "loyalty": {
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "tier": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "pointsBalance": {
+          "type": "integer"
+        },
+        "memberSince": {
+          "maxLength": 32,
+          "type": "string"
+        }
+      }
+    },
+    "taxExemption": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "certificateId",
+        "certificateType",
+        "regions"
+      ],
+      "properties": {
+        "certificateId": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "certificateType": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "regions": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "maxLength": 64,
+            "type": "string"
+          }
+        },
+        "expiresAt": {
+          "maxLength": 32,
+          "type": "string"
+        }
+      }
+    },
+    "marketingConsent": {
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "channel",
+          "subscribed"
+        ],
+        "properties": {
+          "channel": {
+            "maxLength": 32,
+            "type": "string"
+          },
+          "subscribed": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "title": "Buyer",
+  "x-foyu-version": "canonical/1.0"
+}

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/shopper-vault.schema.json",
+  "title": "ShopperVault",
+  "description": "A shopper's data vault export: everything FOYU holds about one shopper, as documented JSON the shopper can keep, read and import elsewhere. Produced only through the FOYU Context purpose gate (purpose data_export). sha256 covers the canonical JSON of every other field. Times are ISO 8601 UTC. Field-by-field documentation: services/vault/README.md.",
+  "type": "object",
+  "required": ["format", "exportedAt", "principal", "account", "consents", "mandates", "memory", "orders", "receipts", "cases", "notifications", "events", "dataReads", "sha256"],
+  "properties": {
+    "format": { "type": "string", "enum": ["foyu.vault/1"] },
+    "exportedAt": { "type": "string", "format": "date-time" },
+    "principal": { "type": "string", "pattern": "^did:foyu:shopper:[A-Za-z0-9_-]+$" },
+    "paymentsMode": { "type": "string", "enum": ["test"] },
+    "account": {
+      "type": "object",
+      "required": ["principal", "email", "createdAt", "deletedAt", "pausedAt"],
+      "properties": {
+        "principal": { "type": "string" },
+        "email": { "type": ["string", "null"], "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "deletedAt": { "type": ["string", "null"] },
+        "pausedAt": { "type": ["string", "null"] }
+      }
+    },
+    "consents": {
+      "type": "array",
+      "description": "Every yes and no, oldest first (the full history, not only the latest).",
+      "items": {
+        "type": "object",
+        "required": ["purpose", "granted", "version", "at"],
+        "properties": {
+          "purpose": { "type": "string" },
+          "granted": { "type": "boolean" },
+          "version": { "type": "string" },
+          "at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "mandates": {
+      "type": "array",
+      "description": "Every set of limits the shopper signed (identity.intent_mandates), with the signed body and its hash.",
+      "items": {
+        "type": "object",
+        "required": ["id", "body", "hash", "createdAt", "revokedAt"],
+        "properties": {
+          "id": { "type": "string" },
+          "body": { "type": "object" },
+          "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "revokedAt": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "required": ["appState", "memorySettings", "outsideSpend"],
+      "properties": {
+        "appState": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["key", "value", "clientAt"],
+            "properties": { "key": { "type": "string" }, "value": {}, "clientAt": { "type": "string", "format": "date-time" } }
+          }
+        },
+        "memorySettings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["item", "keepDays"],
+            "properties": { "item": { "type": "string" }, "keepDays": { "type": ["integer", "null"] } }
+          }
+        },
+        "outsideSpend": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "source", "merchant", "amountMinor", "currency", "spentOn", "assistant", "dedupeKey"],
+            "properties": {
+              "id": { "type": "string" }, "source": { "type": "string" }, "merchant": { "type": "string" },
+              "amountMinor": { "type": "integer", "minimum": 1 }, "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+              "spentOn": { "type": "string", "format": "date" }, "assistant": { "type": ["string", "null"] }, "dedupeKey": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "orders": {
+      "type": "array",
+      "description": "The shopper's orders (test mode). Kept after erasure as ledger lines the law and the payments partner require.",
+      "items": {
+        "type": "object",
+        "required": ["id", "mandateId", "proposal", "policyDecisionId", "outcome", "status", "instruction", "partnerMode", "createdAt", "updatedAt"],
+        "properties": {
+          "id": { "type": "string" }, "mandateId": { "type": "string" }, "proposal": { "type": "object" },
+          "policyDecisionId": { "type": "string" }, "outcome": { "type": "string", "enum": ["allow", "ask", "deny"] },
+          "status": { "type": "string" }, "instruction": { "type": ["object", "null"] }, "partnerMode": { "type": "string", "enum": ["test"] },
+          "createdAt": { "type": "string", "format": "date-time" }, "updatedAt": { "type": "string", "format": "date-time" },
+          "undoneAt": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "receipts": {
+      "type": "array",
+      "description": "What Pip showed for each pick (shopper.evidence): the bundle and its hash.",
+      "items": {
+        "type": "object",
+        "required": ["proposalId", "bundle", "hash", "createdAt"],
+        "properties": {
+          "proposalId": { "type": "string" }, "bundle": {}, "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "summary", "status", "orderId", "createdAt", "updatedAt"],
+        "properties": {
+          "id": { "type": "string" }, "kind": { "type": "string" }, "summary": { "type": "string" }, "status": { "type": "string" },
+          "orderId": { "type": ["string", "null"] }, "createdAt": { "type": "string", "format": "date-time" }, "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "notifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "title", "body", "link", "createdAt", "readAt"],
+        "properties": {
+          "id": { "type": "string" }, "kind": { "type": "string" }, "title": { "type": "string" }, "body": { "type": "string" },
+          "link": { "type": ["string", "null"] }, "createdAt": { "type": "string", "format": "date-time" }, "readAt": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "description": "Event log rows about the shopper: their orders, their mandates, their consents and rows naming them. Append-only; kept after erasure.",
+      "items": {
+        "type": "object",
+        "required": ["at", "actor", "type", "mandateId", "idempotencyKey", "payload"],
+        "properties": {
+          "at": { "type": "string", "format": "date-time" }, "actor": { "type": "string" }, "type": { "type": "string" },
+          "mandateId": { "type": ["string", "null"] }, "idempotencyKey": { "type": "string" }, "payload": { "type": "object" }
+        }
+      }
+    },
+    "dataReads": {
+      "type": "array",
+      "description": "Every ask for the shopper's data through FOYU Context, allowed or refused, oldest first.",
+      "items": {
+        "type": "object",
+        "required": ["purpose", "reader", "fields", "allowed", "at"],
+        "properties": {
+          "purpose": { "type": "string" }, "reader": { "type": "string" }, "fields": { "type": "array", "items": { "type": "string" } },
+          "allowed": { "type": "boolean" }, "at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

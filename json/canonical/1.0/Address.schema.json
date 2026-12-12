@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Address.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "country"
+  ],
+  "properties": {
+    "name": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "firstName": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "lastName": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "company": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "line1": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "line2": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "city": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "region": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "postalCode": {
+      "maxLength": 32,
+      "type": "string"
+    },
+    "country": {
+      "pattern": "^[A-Z]{2}$",
+      "type": "string"
+    },
+    "phone": {
+      "maxLength": 32,
+      "type": "string"
+    },
+    "email": {
+      "maxLength": 320,
+      "type": "string"
+    }
+  },
+  "title": "Address",
+  "x-foyu-version": "canonical/1.0"
+}

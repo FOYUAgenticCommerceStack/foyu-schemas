@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/TotalType.schema.json",
+  "anyOf": [
+    {
+      "const": "subtotal",
+      "type": "string"
+    },
+    {
+      "const": "items_discount",
+      "type": "string"
+    },
+    {
+      "const": "discount",
+      "type": "string"
+    },
+    {
+      "const": "fulfillment",
+      "type": "string"
+    },
+    {
+      "const": "tax",
+      "type": "string"
+    },
+    {
+      "const": "fee",
+      "type": "string"
+    },
+    {
+      "const": "gift_card",
+      "type": "string"
+    },
+    {
+      "const": "store_credit",
+      "type": "string"
+    },
+    {
+      "const": "total",
+      "type": "string"
+    }
+  ],
+  "title": "TotalType",
+  "x-foyu-version": "canonical/1.0"
+}

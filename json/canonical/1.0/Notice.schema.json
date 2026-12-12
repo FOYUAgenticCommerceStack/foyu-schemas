@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Notice.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "type",
+    "code",
+    "content"
+  ],
+  "properties": {
+    "type": {
+      "anyOf": [
+        {
+          "const": "error",
+          "type": "string"
+        },
+        {
+          "const": "warning",
+          "type": "string"
+        },
+        {
+          "const": "info",
+          "type": "string"
+        }
+      ]
+    },
+    "code": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "content": {
+      "$ref": "UntrustedText.schema.json"
+    },
+    "path": {
+      "maxLength": 512,
+      "type": "string"
+    },
+    "severity": {
+      "maxLength": 64,
+      "type": "string"
+    },
+    "resolution": {
+      "maxLength": 64,
+      "type": "string"
+    },
+    "url": {
+      "format": "uri",
+      "maxLength": 4096,
+      "type": "string"
+    },
+    "imageUrl": {
+      "format": "uri",
+      "maxLength": 4096,
+      "type": "string"
+    }
+  },
+  "title": "Notice",
+  "x-foyu-version": "canonical/1.0"
+}

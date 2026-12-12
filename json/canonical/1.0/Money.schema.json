@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Money.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "amountMinor",
+    "currency"
+  ],
+  "properties": {
+    "amountMinor": {
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "type": "integer"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "type": "string"
+    }
+  },
+  "title": "Money",
+  "x-foyu-version": "canonical/1.0"
+}

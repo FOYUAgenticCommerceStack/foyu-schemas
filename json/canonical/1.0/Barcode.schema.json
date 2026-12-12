@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Barcode.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "type",
+    "value"
+  ],
+  "properties": {
+    "type": {
+      "maxLength": 32,
+      "type": "string"
+    },
+    "value": {
+      "maxLength": 64,
+      "type": "string"
+    }
+  },
+  "title": "Barcode",
+  "x-foyu-version": "canonical/1.0"
+}

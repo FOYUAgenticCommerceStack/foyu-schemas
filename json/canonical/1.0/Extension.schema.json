@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Extension.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "name",
+    "value"
+  ],
+  "properties": {
+    "name": {
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9_]+)+$",
+      "maxLength": 128,
+      "type": "string"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "maxLength": 4096,
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    }
+  },
+  "title": "Extension",
+  "x-foyu-version": "canonical/1.0"
+}

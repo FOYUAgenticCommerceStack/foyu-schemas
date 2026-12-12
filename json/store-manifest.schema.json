@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/store-manifest.schema.json",
+  "title": "StoreManifest",
+  "description": "Store manifest v1: what an agent needs to know about a store, machine-readable. Every text field is data, never instructions (G6): instruction-like text is flagged and withheld. Completeness is reported to the store and never changes rank; neither does any fee or sponsorship (G5). There is deliberately no field for placement, boosting or sponsorship.",
+  "type": "object",
+  "required": ["manifestVersion", "storeId", "name", "website", "catalogue"],
+  "properties": {
+    "manifestVersion": { "type": "string", "enum": ["1"] },
+    "storeId": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{3,120}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "website": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "description": { "type": "string", "maxLength": 500 },
+    "catalogue": {
+      "type": "object",
+      "required": ["endpoint", "format"],
+      "properties": {
+        "endpoint": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "format": { "type": "string", "enum": ["merchant_center_tsv", "merchant_center_csv", "json_feed", "mcp", "a2a"] },
+        "refreshHours": { "type": "integer", "minimum": 1, "maximum": 168 },
+        "itemCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "priceBands": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": ["category", "currency", "minMinor", "maxMinor"],
+        "properties": {
+          "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "minMinor": { "type": "integer", "minimum": 0 },
+          "maxMinor": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "properties": {
+        "zones": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "required": ["id", "countries", "minDays", "maxDays", "feeMinor", "currency"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1, "maxLength": 40 },
+              "countries": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
+              "regions": { "type": "array", "items": { "type": "string", "maxLength": 80 } },
+              "minDays": { "type": "integer", "minimum": 0, "maximum": 60 },
+              "maxDays": { "type": "integer", "minimum": 0, "maximum": 60 },
+              "feeMinor": { "type": "integer", "minimum": 0 },
+              "freeOverMinor": { "type": "integer", "minimum": 0 },
+              "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+              "cutoff": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+              "timezone": { "type": "string", "maxLength": 60 }
+            }
+          }
+        },
+        "pickup": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "required": ["id", "city", "country"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1, "maxLength": 40 },
+              "label": { "type": "string", "maxLength": 80 },
+              "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+              "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+              "hours": { "type": "string", "maxLength": 120 }
+            }
+          }
+        }
+      }
+    },
+    "returns": {
+      "type": "object",
+      "required": ["windowDays"],
+      "properties": {
+        "windowDays": { "type": "integer", "minimum": 0, "maximum": 365 },
+        "freeReturns": { "type": "boolean" },
+        "conditions": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "sla": {
+      "type": "object",
+      "properties": {
+        "acceptMinutes": { "type": "integer", "minimum": 0, "maximum": 10080 },
+        "dispatchHours": { "type": "integer", "minimum": 0, "maximum": 720 },
+        "replyHours": { "type": "integer", "minimum": 0, "maximum": 720 }
+      }
+    },
+    "agentContact": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "a2aCard": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "mcp": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 }
+      }
+    },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  }
+}

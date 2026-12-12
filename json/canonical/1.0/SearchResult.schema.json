@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/SearchResult.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "products",
+    "hasMore"
+  ],
+  "properties": {
+    "products": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "$ref": "Product.schema.json"
+      }
+    },
+    "cursor": {
+      "maxLength": 512,
+      "type": "string"
+    },
+    "hasMore": {
+      "type": "boolean"
+    },
+    "totalCount": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "title": "SearchResult",
+  "x-foyu-version": "canonical/1.0"
+}

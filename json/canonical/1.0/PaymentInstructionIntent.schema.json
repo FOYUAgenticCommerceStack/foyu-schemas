@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/PaymentInstructionIntent.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "mandateId",
+    "idempotencyKey",
+    "policyDecisionId",
+    "proposalId",
+    "merchant",
+    "total"
+  ],
+  "properties": {
+    "mandateId": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "idempotencyKey": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "policyDecisionId": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "proposalId": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "merchant": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "total": {
+      "$ref": "Money.schema.json"
+    },
+    "shopperApprovedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "credential": {
+      "$ref": "PaymentCredential.schema.json"
+    }
+  },
+  "title": "PaymentInstructionIntent",
+  "x-foyu-version": "canonical/1.0"
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Agent.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "kind",
+    "id",
+    "protocol",
+    "credentialType",
+    "verified"
+  ],
+  "properties": {
+    "kind": {
+      "const": "agent",
+      "type": "string"
+    },
+    "id": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "protocol": {
+      "$ref": "Protocol.schema.json"
+    },
+    "displayName": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "operator": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "assistant": {
+      "maxLength": 64,
+      "type": "string"
+    },
+    "credentialId": {
+      "maxLength": 1024,
+      "type": "string"
+    },
+    "credentialType": {
+      "anyOf": [
+        {
+          "const": "oauth_client",
+          "type": "string"
+        },
+        {
+          "const": "http_signature",
+          "type": "string"
+        },
+        {
+          "const": "web_bot_auth",
+          "type": "string"
+        },
+        {
+          "const": "agent_card_signature",
+          "type": "string"
+        },
+        {
+          "const": "sd_jwt_cnf",
+          "type": "string"
+        },
+        {
+          "const": "api_key",
+          "type": "string"
+        },
+        {
+          "const": "none",
+          "type": "string"
+        }
+      ]
+    },
+    "verified": {
+      "type": "boolean"
+    },
+    "trustTier": {
+      "minimum": 0,
+      "maximum": 4,
+      "type": "integer"
+    }
+  },
+  "title": "Agent",
+  "x-foyu-version": "canonical/1.0"
+}

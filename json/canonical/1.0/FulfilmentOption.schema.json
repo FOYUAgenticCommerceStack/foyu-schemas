@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/FulfilmentOption.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "title",
+    "totals"
+  ],
+  "properties": {
+    "id": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "type": {
+      "anyOf": [
+        {
+          "const": "shipping",
+          "type": "string"
+        },
+        {
+          "const": "pickup",
+          "type": "string"
+        },
+        {
+          "const": "local_delivery",
+          "type": "string"
+        },
+        {
+          "const": "digital",
+          "type": "string"
+        }
+      ]
+    },
+    "title": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "description": {
+      "$ref": "UntrustedText.schema.json"
+    },
+    "carrier": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "earliest": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "latest": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "totals": {
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "$ref": "TotalLine.schema.json"
+      }
+    },
+    "location": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "name",
+        "address"
+      ],
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 256,
+          "type": "string"
+        },
+        "address": {
+          "$ref": "Address.schema.json"
+        },
+        "phone": {
+          "maxLength": 32,
+          "type": "string"
+        },
+        "instructions": {
+          "$ref": "UntrustedText.schema.json"
+        }
+      }
+    },
+    "pickupBy": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "readyBy": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "serviceArea": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "centerPostalCode",
+        "radiusKm"
+      ],
+      "properties": {
+        "centerPostalCode": {
+          "maxLength": 32,
+          "type": "string"
+        },
+        "radiusKm": {
+          "minimum": 0,
+          "type": "number"
+        }
+      }
+    }
+  },
+  "title": "FulfilmentOption",
+  "x-foyu-version": "canonical/1.0"
+}

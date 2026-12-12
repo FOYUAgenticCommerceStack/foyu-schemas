@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Signals.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "properties": {
+    "ip": {
+      "maxLength": 64,
+      "type": "string"
+    },
+    "userAgent": {
+      "maxLength": 1024,
+      "type": "string"
+    },
+    "locale": {
+      "maxLength": 35,
+      "type": "string"
+    },
+    "timezone": {
+      "maxLength": 64,
+      "type": "string"
+    },
+    "country": {
+      "pattern": "^[A-Z]{2}$",
+      "type": "string"
+    },
+    "region": {
+      "maxLength": 64,
+      "type": "string"
+    },
+    "postalCode": {
+      "maxLength": 32,
+      "type": "string"
+    },
+    "risk": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "score": {
+            "type": "number"
+          },
+          "action": {
+            "maxLength": 64,
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "title": "Signals",
+  "x-foyu-version": "canonical/1.0"
+}

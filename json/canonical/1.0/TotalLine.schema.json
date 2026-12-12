@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/TotalLine.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "type",
+    "amountMinor"
+  ],
+  "properties": {
+    "type": {
+      "$ref": "TotalType.schema.json"
+    },
+    "amountMinor": {
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991,
+      "type": "integer"
+    },
+    "presentmentAmountMinor": {
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991,
+      "type": "integer"
+    },
+    "label": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "breakdown": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "amountMinor"
+        ],
+        "properties": {
+          "amountMinor": {
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "type": "integer"
+          },
+          "label": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "jurisdiction": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "rate": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  },
+  "title": "TotalLine",
+  "x-foyu-version": "canonical/1.0"
+}

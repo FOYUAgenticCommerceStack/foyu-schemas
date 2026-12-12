@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Availability.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "status"
+  ],
+  "properties": {
+    "status": {
+      "anyOf": [
+        {
+          "const": "in_stock",
+          "type": "string"
+        },
+        {
+          "const": "out_of_stock",
+          "type": "string"
+        },
+        {
+          "const": "preorder",
+          "type": "string"
+        },
+        {
+          "const": "backorder",
+          "type": "string"
+        },
+        {
+          "const": "limited",
+          "type": "string"
+        },
+        {
+          "const": "discontinued",
+          "type": "string"
+        }
+      ]
+    },
+    "quantity": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "availableOn": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "title": "Availability",
+  "x-foyu-version": "canonical/1.0"
+}

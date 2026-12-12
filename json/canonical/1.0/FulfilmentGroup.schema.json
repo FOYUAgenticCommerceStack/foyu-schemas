@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/FulfilmentGroup.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "id",
+    "lineIds"
+  ],
+  "properties": {
+    "id": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "lineIds": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "minLength": 1,
+        "maxLength": 256,
+        "type": "string"
+      }
+    },
+    "destination": {
+      "$ref": "Address.schema.json"
+    },
+    "destinationType": {
+      "anyOf": [
+        {
+          "const": "shipping",
+          "type": "string"
+        },
+        {
+          "const": "pickup",
+          "type": "string"
+        },
+        {
+          "const": "local_delivery",
+          "type": "string"
+        },
+        {
+          "const": "digital",
+          "type": "string"
+        }
+      ]
+    },
+    "locationId": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "selectedOptionId": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "instructions": {
+      "$ref": "UntrustedText.schema.json"
+    }
+  },
+  "title": "FulfilmentGroup",
+  "x-foyu-version": "canonical/1.0"
+}

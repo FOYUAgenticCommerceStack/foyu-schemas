@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/product-graph.schema.json",
+  "title": "ProductGraph",
+  "description": "FOYU's normalised catalogue: products, their variants, and offers (store x variant x price x stock x delivery). Identifiers are GTIN-14 (check digit valid), MPN and brand + model. Store text is data, never instructions (G6). Matching rules: services/graph/README.md.",
+  "type": "object",
+  "required": ["graphVersion", "builtAt", "products", "offers"],
+  "properties": {
+    "graphVersion": { "type": "string", "enum": ["1"] },
+    "builtAt": { "type": "string", "format": "date-time" },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "brand", "model", "title", "category", "variants"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^pg_[0-9a-f]{16}$" },
+          "brand": { "type": ["string", "null"], "maxLength": 80 },
+          "model": { "type": ["string", "null"], "maxLength": 80 },
+          "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "category": { "type": "string", "maxLength": 40 },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "productId", "attributes", "gtins", "mpns", "matchedBy"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^pv_[0-9a-f]{16}$" },
+                "productId": { "type": "string", "pattern": "^pg_[0-9a-f]{16}$" },
+                "attributes": { "type": "object" },
+                "gtins": { "type": "array", "items": { "type": "string", "pattern": "^[0-9]{14}$" } },
+                "mpns": { "type": "array", "items": { "type": "string", "maxLength": 64 } },
+                "matchedBy": { "type": "string", "enum": ["gtin", "brand_mpn", "brand_model_attributes", "single"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "offers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "storeId", "itemId", "variantId", "priceMinor", "currency", "inStock", "delivery", "observedAt", "freshness", "priceHistory"],
+        "properties": {
+          "id": { "type": "string", "minLength": 3, "maxLength": 300 },
+          "storeId": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "itemId": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "variantId": { "type": "string", "pattern": "^pv_[0-9a-f]{16}$" },
+          "priceMinor": { "type": "integer", "minimum": 1 },
+          "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "inStock": { "type": "boolean" },
+          "delivery": {
+            "type": "object",
+            "required": ["days", "feeMinor", "cutoff"],
+            "properties": {
+              "days": { "type": "integer", "minimum": 0, "maximum": 60 },
+              "feeMinor": { "type": "integer", "minimum": 0 },
+              "cutoff": { "type": ["string", "null"], "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" }
+            }
+          },
+          "observedAt": { "type": "string", "format": "date-time" },
+          "freshness": {
+            "type": "object",
+            "required": ["slaHours", "ageHours", "withinSla"],
+            "properties": {
+              "slaHours": { "type": "number", "minimum": 0 },
+              "ageHours": { "type": "number", "minimum": 0 },
+              "withinSla": { "type": "boolean" }
+            }
+          },
+          "priceHistory": {
+            "type": "object",
+            "description": "The key of this offer's rows in verify.price_observations and verify.stock_observations (FOYU Verify).",
+            "required": ["storeId", "itemId"],
+            "properties": {
+              "storeId": { "type": "string" },
+              "itemId": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "listings": { "type": "integer", "minimum": 0 },
+        "products": { "type": "integer", "minimum": 0 },
+        "variants": { "type": "integer", "minimum": 0 },
+        "offers": { "type": "integer", "minimum": 0 },
+        "stale": { "type": "integer", "minimum": 0 },
+        "rejected": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

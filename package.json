@@ -1,0 +1,26 @@
+{
+  "name": "@foyu/schemas",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "FOYU data contracts for agentic commerce: intent mandates, offers, agent and store manifests, product graph, events and the canonical commerce model, as JSON Schema 2020-12 with TypeScript types and validators.",
+  "license": "Apache-2.0",
+  "author": "FOYU (https://foyu.ai)",
+  "homepage": "https://foyu.ai/developers",
+  "repository": { "type": "git", "url": "git+https://github.com/FOYUAgenticCommerceStack/foyu-schemas.git" },
+  "bugs": "https://github.com/FOYUAgenticCommerceStack/foyu-schemas/issues",
+  "keywords": ["agentic-commerce", "ai-agents", "json-schema", "mandates", "mcp", "a2a", "commerce", "foyu"],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }, "./json/*": "./json/*" },
+  "files": ["dist", "json", "examples", "registry.json", "scripts"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && vitest run",
+    "registry:write": "node scripts/registry.mjs write",
+    "registry:check": "node scripts/registry.mjs check"
+  },
+  "dependencies": { "ajv": "^8.20.0", "ajv-formats": "^3.0.1" },
+  "devDependencies": { "@types/node": "^22.10.0", "typescript": "^5.9.0", "vitest": "^3.2.0" }
+}

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use FOYU's data contracts, please cite them as below."
+title: "FOYU Schemas: data contracts for agentic commerce"
+version: "0.1.0"
+date-released: "2026-12-12"
+abstract: "Intent mandates, offers, agent and store manifests, product graph, events and the canonical commerce model, as JSON Schema 2020-12 with TypeScript types and validators."
+authors:
+  - name: "FOYU"
+    website: "https://foyu.ai"
+repository-code: "https://github.com/FOYUAgenticCommerceStack/foyu-schemas"
+url: "https://foyu.ai/developers"
+license: Apache-2.0
+keywords: [agentic commerce, AI agents, JSON Schema, mandates, MCP, A2A]

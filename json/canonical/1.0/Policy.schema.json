@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Policy.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "type": {
+      "maxLength": 64,
+      "type": "string"
+    },
+    "url": {
+      "format": "uri",
+      "maxLength": 4096,
+      "type": "string"
+    },
+    "description": {
+      "$ref": "UntrustedText.schema.json"
+    },
+    "appliesTo": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "maxLength": 256,
+        "type": "string"
+      }
+    }
+  },
+  "title": "Policy",
+  "x-foyu-version": "canonical/1.0"
+}

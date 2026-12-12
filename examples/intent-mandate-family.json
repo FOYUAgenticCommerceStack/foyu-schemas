@@ -1,0 +1,61 @@
+{
+  "type": "IntentMandate",
+  "id": "im_8F3familyexample",
+  "principal": "did:foyu:shopper:example",
+  "agent": "did:foyu:agent:allowance",
+  "scope": {
+    "categories": [
+      "food_out",
+      "apparel",
+      "sports"
+    ],
+    "max_amount": {
+      "value": 60.0,
+      "currency": "SGD"
+    },
+    "merchants": "any_certified",
+    "expires": "2027-06-12T23:59:00+08:00"
+  },
+  "approval": {
+    "auto_approve_below": 30
+  },
+  "family": {
+    "kind": "allowance",
+    "member": {
+      "name": "Leo",
+      "relation": "son",
+      "age_group": "13_to_17"
+    },
+    "payer_mandate": "im_7Q2example",
+    "budgets": [
+      {
+        "category": "food_out",
+        "max_amount": {
+          "value": 40.0,
+          "currency": "SGD"
+        },
+        "period": "week"
+      },
+      {
+        "category": "apparel",
+        "max_amount": {
+          "value": 80.0,
+          "currency": "SGD"
+        },
+        "period": "month"
+      },
+      {
+        "category": "sports",
+        "max_amount": {
+          "value": 60.0,
+          "currency": "SGD"
+        },
+        "period": "month"
+      }
+    ]
+  },
+  "proof": {
+    "type": "DataIntegrityProof",
+    "verificationMethod": "did:foyu:shopper:example#passkey-1"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Media.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "url",
+    "type"
+  ],
+  "properties": {
+    "url": {
+      "format": "uri",
+      "maxLength": 4096,
+      "type": "string"
+    },
+    "type": {
+      "anyOf": [
+        {
+          "const": "image",
+          "type": "string"
+        },
+        {
+          "const": "video",
+          "type": "string"
+        },
+        {
+          "const": "model_3d",
+          "type": "string"
+        },
+        {
+          "const": "document",
+          "type": "string"
+        }
+      ]
+    },
+    "mimeType": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "altText": {
+      "maxLength": 1024,
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "width": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "height": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "durationSeconds": {
+      "minimum": 0,
+      "type": "number"
+    },
+    "bytes": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "previewUrl": {
+      "format": "uri",
+      "maxLength": 4096,
+      "type": "string"
+    }
+  },
+  "title": "Media",
+  "x-foyu-version": "canonical/1.0"
+}

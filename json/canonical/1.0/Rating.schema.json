@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Rating.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "value",
+    "scaleMax"
+  ],
+  "properties": {
+    "value": {
+      "type": "number"
+    },
+    "scaleMin": {
+      "type": "number"
+    },
+    "scaleMax": {
+      "type": "number"
+    },
+    "count": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "title": "Rating",
+  "x-foyu-version": "canonical/1.0"
+}

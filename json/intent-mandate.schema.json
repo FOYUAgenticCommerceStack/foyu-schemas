@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/intent-mandate.schema.json",
+  "title": "IntentMandate",
+  "description": "What a principal lets an agent do, signed by the principal. Extra fields are allowed.",
+  "type": "object",
+  "required": ["type", "id", "principal", "agent", "scope", "approval", "proof"],
+  "properties": {
+    "type": { "const": "IntentMandate" },
+    "id": { "type": "string", "pattern": "^im_[A-Za-z0-9]+$" },
+    "principal": { "type": "string", "pattern": "^did:" },
+    "agent": { "type": "string", "pattern": "^did:" },
+    "scope": {
+      "type": "object",
+      "required": ["max_amount", "merchants", "expires"],
+      "properties": {
+        "categories": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "max_amount": { "$ref": "money.schema.json" },
+        "merchants": {
+          "oneOf": [
+            { "enum": ["any_certified"] },
+            { "type": "array", "items": { "type": "string", "pattern": "^did:" }, "minItems": 1 }
+          ]
+        },
+        "expires": { "type": "string", "format": "date-time" }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": ["auto_approve_below"],
+      "properties": {
+        "auto_approve_below": { "type": "number", "minimum": 0, "description": "0 means every purchase needs an explicit yes" }
+      }
+    },
+    "proof": {
+      "type": "object",
+      "required": ["type", "verificationMethod"],
+      "properties": {
+        "type": { "type": "string" },
+        "verificationMethod": { "type": "string", "minLength": 1 }
+      }
+    },
+    "family": {
+      "type": "object",
+      "description": "Present only on a family mandate: a smaller mandate the payer signs for one family member, inside the payer's own mandate. The policy engine checks every order against both. The payer pays; the member never adds a payment method.",
+      "required": [
+        "kind",
+        "member",
+        "payer_mandate"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "allowance",
+            "care"
+          ],
+          "description": "allowance: a parent's agent for a child. care: a family agent for a senior (replenishment)."
+        },
+        "member": {
+          "type": "object",
+          "required": [
+            "name",
+            "relation"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "description": "First name or nickname only. No date of birth, photo, school or location (data minimisation)."
+            },
+            "relation": {
+              "enum": [
+                "son",
+                "daughter",
+                "child",
+                "mom",
+                "pop",
+                "auntie",
+                "uncle",
+                "grandparent",
+                "other"
+              ]
+            },
+            "age_group": {
+              "enum": [
+                "under_13",
+                "13_to_17",
+                "adult",
+                "senior"
+              ]
+            }
+          }
+        },
+        "payer_mandate": {
+          "type": "string",
+          "pattern": "^im_[A-Za-z0-9]+$",
+          "description": "The payer's own IntentMandate. Revoking or expiring it stops this one too."
+        },
+        "budgets": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "required": [
+              "category",
+              "max_amount",
+              "period"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "category": {
+                "type": "string",
+                "minLength": 1
+              },
+              "max_amount": {
+                "$ref": "money.schema.json"
+              },
+              "period": {
+                "enum": [
+                  "week",
+                  "month"
+                ]
+              }
+            }
+          }
+        },
+        "restock": {
+          "type": "array",
+          "maxItems": 100,
+          "description": "Care mandates: the items the agent may reorder without asking, and how often.",
+          "items": {
+            "type": "object",
+            "required": [
+              "sku",
+              "every_days"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "sku": {
+                "type": "string",
+                "minLength": 1
+              },
+              "every_days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 365
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

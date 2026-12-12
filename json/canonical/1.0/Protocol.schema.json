@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Protocol.schema.json",
+  "anyOf": [
+    {
+      "const": "ucp",
+      "type": "string"
+    },
+    {
+      "const": "a2a",
+      "type": "string"
+    },
+    {
+      "const": "mcp",
+      "type": "string"
+    },
+    {
+      "const": "ap2",
+      "type": "string"
+    },
+    {
+      "const": "acp",
+      "type": "string"
+    },
+    {
+      "const": "stripe_spt",
+      "type": "string"
+    },
+    {
+      "const": "visa_tap",
+      "type": "string"
+    },
+    {
+      "const": "mastercard_agent_pay",
+      "type": "string"
+    },
+    {
+      "const": "mpp",
+      "type": "string"
+    },
+    {
+      "const": "foyu_api",
+      "type": "string"
+    },
+    {
+      "const": "ag_ui",
+      "type": "string"
+    }
+  ],
+  "title": "Protocol",
+  "x-foyu-version": "canonical/1.0"
+}

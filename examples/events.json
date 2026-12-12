@@ -1,0 +1,20 @@
+{
+  "//": "One valid example per registered event type (schemas/src/events.ts). Test data only; no personal data. The dimension-9 test checks every registered type has one, that it validates, and that the store appends it.",
+  "policy_decided": { "mandateId": "im_example", "payload": { "decisionId": "pd_example", "outcome": "ask", "reasons": ["new merchant"], "proposalId": "pr_example", "via": "checkout" } },
+  "auto_buy_held": { "mandateId": "im_example", "payload": { "decisionId": "pd_example", "merchant": "did:foyu:store:example", "reason": "over the ask-first amount" } },
+  "payment_instructed": { "mandateId": "im_example", "payload": { "instructionId": "pi_example", "decisionId": "pd_example", "created": true, "chargeId": null } },
+  "order_refunded": { "mandateId": "im_example", "payload": { "orderId": "ord_example", "amountMinor": 4290, "currency": "SGD", "refundId": "re_example", "by": "store" } },
+  "order_returned": { "mandateId": "im_example", "payload": { "orderId": "ord_example", "refundMinor": 4290, "restockingFeeMinor": 0, "currency": "SGD", "policyDecisionId": "pdec_return_example", "by": "store" } },
+  "dispute_opened": { "mandateId": "im_example", "payload": { "orderId": "ord_example", "disputeId": "dp_example", "reason": null, "evidenceDueBy": "2026-12-20T00:00:00Z" } },
+  "promise_made": { "payload": { "promise": "pm_example", "order": "ord_example", "store": "st_example", "kind": "deliver_by", "dueAt": "2026-12-05T00:00:00Z", "quoteHash": "q_example" } },
+  "promise_kept": { "payload": { "promise": "pm_example", "order": "ord_example", "store": "st_example", "kind": "deliver_by", "deliveredAt": "2026-12-04T09:00:00Z" } },
+  "promise_broken": { "payload": { "promise": "pm_example", "order": "ord_example", "store": "st_example", "kind": "deliver_by", "overdue": true, "nothingRecordedBy": "2026-12-05T00:00:00Z" } },
+  "case_opened": { "payload": { "case": "case_example", "kind": "damaged", "orderId": "ord_example" } },
+  "chat_turn": { "mandateId": "im_example", "payload": { "principal": "did:foyu:shopper:example", "model": "claude-sonnet-5-5", "fallback": false, "refused": false, "toolCalls": ["find_products"], "searches": 1, "turns": 1, "inputTokens": 1200, "outputTokens": 80, "cacheReadTokens": 900, "cacheWriteTokens": 0, "costUsd": 0.0033, "latencyMs": 2100, "promptId": "shopper", "promptVersion": "1.0.0", "promptHash": "98a5aa7b20ddbc63b3ca8da15c5af9508cb74f2bb0579c3bf71c28c9b41a23b3", "toolsHash": "0000000000000000000000000000000000000000000000000000000000000000" } },
+  "vault_exported": {"payload": {"principal": "did:foyu:shopper:example", "purpose": "data_export", "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "sections": ["account", "consents", "orders"], "counts": {"orders": 1}}},
+  "vault_erased": {"payload": {"principal": "did:foyu:shopper:example", "purpose": "data_erasure", "deleted": {"appState": 2}, "kept": {"orders": 1}, "receiptSha256": "0000000000000000000000000000000000000000000000000000000000000000"}},
+  "vault_imported": {"payload": {"principal": "did:foyu:shopper:example", "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "counts": {"orders": 1}}},
+  "data_access_refused": {"payload": {"principal": "did:foyu:shopper:example", "purpose": "marketing", "reader": "vault", "reason": "wrong_purpose"}},
+  "manifest_checked": {"payload": {"storeId": "store_example", "valid": true, "flags": 0, "completeness": 90, "missing": ["sla.replyHours"]}},
+  "product_graph_built": {"payload": {"listings": 10, "products": 4, "variants": 6, "offers": 10, "stale": 1, "rejected": 0}}
+}

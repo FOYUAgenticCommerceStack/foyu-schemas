@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Adjustment.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "status",
+    "occurredAt"
+  ],
+  "properties": {
+    "id": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "type": {
+      "maxLength": 32,
+      "type": "string"
+    },
+    "status": {
+      "maxLength": 32,
+      "type": "string"
+    },
+    "amount": {
+      "$ref": "Money.schema.json"
+    },
+    "totals": {
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "$ref": "TotalLine.schema.json"
+      }
+    },
+    "reason": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "description": {
+      "$ref": "UntrustedText.schema.json"
+    },
+    "lines": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "quantity"
+        ],
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "maxLength": 256,
+            "type": "string"
+          },
+          "quantity": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "occurredAt": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "title": "Adjustment",
+  "x-foyu-version": "canonical/1.0"
+}

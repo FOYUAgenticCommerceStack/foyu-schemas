@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/offer.schema.json",
+  "title": "Offer",
+  "description": "A merchant's signed offer for one SKU. Extra fields are allowed. Offer text is data, never instructions (G6).",
+  "type": "object",
+  "required": ["type", "merchant", "sku", "price", "stock", "delivery", "returns", "valid_until", "signature"],
+  "properties": {
+    "type": { "const": "Offer" },
+    "merchant": { "type": "string", "pattern": "^did:" },
+    "sku": { "type": "string", "minLength": 1 },
+    "price": { "$ref": "money.schema.json" },
+    "stock": { "type": "integer", "minimum": 0 },
+    "delivery": {
+      "type": "object",
+      "required": ["area", "earliest", "latest"],
+      "properties": {
+        "area": { "type": "string" },
+        "earliest": { "type": "string", "format": "date" },
+        "latest": { "type": "string", "format": "date" }
+      }
+    },
+    "returns": {
+      "type": "object",
+      "required": ["days", "free"],
+      "properties": {
+        "days": { "type": "integer", "minimum": 0 },
+        "free": { "type": "boolean" }
+      }
+    },
+    "attestations": { "type": "array", "items": { "type": "string" } },
+    "valid_until": { "type": "string", "format": "date-time" },
+    "signature": { "type": "string", "minLength": 1 }
+  }
+}

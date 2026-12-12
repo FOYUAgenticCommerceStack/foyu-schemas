@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/OrderState.schema.json",
+  "anyOf": [
+    {
+      "const": "incomplete",
+      "type": "string"
+    },
+    {
+      "const": "needs_shopper",
+      "type": "string"
+    },
+    {
+      "const": "ready",
+      "type": "string"
+    },
+    {
+      "const": "placing",
+      "type": "string"
+    },
+    {
+      "const": "placed",
+      "type": "string"
+    },
+    {
+      "const": "cancelled",
+      "type": "string"
+    }
+  ],
+  "title": "OrderState",
+  "x-foyu-version": "canonical/1.0"
+}

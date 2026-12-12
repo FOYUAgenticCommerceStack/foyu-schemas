@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Order.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "id",
+    "orderKey",
+    "idempotencyKey",
+    "state",
+    "merchantId",
+    "cart",
+    "cartHash",
+    "agent",
+    "attribution",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "orderKey": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "idempotencyKey": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "state": {
+      "$ref": "OrderState.schema.json"
+    },
+    "merchantId": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "cart": {
+      "$ref": "Cart.schema.json"
+    },
+    "cartHash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "mandateId": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "principal": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "agent": {
+      "$ref": "Agent.schema.json"
+    },
+    "attribution": {
+      "$ref": "Attribution.schema.json"
+    },
+    "decision": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "id",
+        "outcome",
+        "reasons",
+        "decidedAt"
+      ],
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "maxLength": 256,
+          "type": "string"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "const": "allow",
+              "type": "string"
+            },
+            {
+              "const": "ask",
+              "type": "string"
+            },
+            {
+              "const": "deny",
+              "type": "string"
+            }
+          ]
+        },
+        "reasons": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "maxLength": 512,
+            "type": "string"
+          }
+        },
+        "decidedAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "tokenExpiresAt": {
+          "format": "date-time",
+          "type": "string"
+        }
+      }
+    },
+    "payment": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "instructionId",
+        "status",
+        "partnerMode"
+      ],
+      "properties": {
+        "instructionId": {
+          "minLength": 1,
+          "maxLength": 256,
+          "type": "string"
+        },
+        "status": {
+          "maxLength": 32,
+          "type": "string"
+        },
+        "partnerMode": {
+          "const": "test",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 512,
+          "type": "string"
+        },
+        "credentialKind": {
+          "maxLength": 32,
+          "type": "string"
+        }
+      }
+    },
+    "confirmation": {
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "number": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "permalink": {
+          "format": "uri",
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "receiptUrl": {
+          "format": "uri",
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "invoiceNumber": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "emailSent": {
+          "type": "boolean"
+        }
+      }
+    },
+    "shopperActions": {
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "$ref": "ShopperAction.schema.json"
+      }
+    },
+    "fulfilments": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "$ref": "Fulfilment.schema.json"
+      }
+    },
+    "adjustments": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "$ref": "Adjustment.schema.json"
+      }
+    },
+    "proofs": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "$ref": "Proof.schema.json"
+      }
+    },
+    "notices": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "$ref": "Notice.schema.json"
+      }
+    },
+    "signals": {
+      "$ref": "Signals.schema.json"
+    },
+    "createdAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "updatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "extensions": {
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "$ref": "Extension.schema.json"
+      }
+    }
+  },
+  "title": "Order",
+  "x-foyu-version": "canonical/1.0"
+}

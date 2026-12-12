@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Mandate.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "protocol",
+    "format",
+    "principal",
+    "agentId",
+    "constraints",
+    "issuedAt",
+    "raw",
+    "verification"
+  ],
+  "properties": {
+    "id": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "const": "intent",
+          "type": "string"
+        },
+        {
+          "const": "cart",
+          "type": "string"
+        },
+        {
+          "const": "checkout_open",
+          "type": "string"
+        },
+        {
+          "const": "checkout_closed",
+          "type": "string"
+        },
+        {
+          "const": "payment_open",
+          "type": "string"
+        },
+        {
+          "const": "payment_closed",
+          "type": "string"
+        }
+      ]
+    },
+    "protocol": {
+      "$ref": "Protocol.schema.json"
+    },
+    "format": {
+      "maxLength": 64,
+      "type": "string"
+    },
+    "principal": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "agentId": {
+      "minLength": 1,
+      "maxLength": 256,
+      "type": "string"
+    },
+    "agentKey": {
+      "maxLength": 512,
+      "type": "string"
+    },
+    "constraints": {
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "maxAmount": {
+          "$ref": "Money.schema.json"
+        },
+        "minAmount": {
+          "$ref": "Money.schema.json"
+        },
+        "merchants": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "minLength": 1,
+            "maxLength": 256,
+            "type": "string"
+          }
+        },
+        "categories": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "maxLength": 128,
+            "type": "string"
+          }
+        },
+        "items": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "minLength": 1,
+                "maxLength": 256,
+                "type": "string"
+              },
+              "quantity": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "acceptable": {
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "paymentInstruments": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "minLength": 1,
+            "maxLength": 256,
+            "type": "string"
+          }
+        },
+        "frequency": {
+          "maxLength": 32,
+          "type": "string"
+        },
+        "maxOccurrences": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "notBefore": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "notAfter": {
+          "format": "date-time",
+          "type": "string"
+        }
+      }
+    },
+    "boundTo": {
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "checkoutId": {
+          "minLength": 1,
+          "maxLength": 256,
+          "type": "string"
+        },
+        "checkoutHash": {
+          "maxLength": 256,
+          "type": "string"
+        },
+        "cartHash": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "amount": {
+          "$ref": "Money.schema.json"
+        },
+        "merchantId": {
+          "minLength": 1,
+          "maxLength": 256,
+          "type": "string"
+        }
+      }
+    },
+    "issuedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "expiresAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "raw": {
+      "maxLength": 65536,
+      "type": "string"
+    },
+    "verification": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "checked",
+        "method",
+        "reasons"
+      ],
+      "properties": {
+        "checked": {
+          "type": "boolean"
+        },
+        "method": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "reasons": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "maxLength": 256,
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "title": "Mandate",
+  "x-foyu-version": "canonical/1.0"
+}

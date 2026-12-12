@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Category.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "value"
+  ],
+  "properties": {
+    "value": {
+      "maxLength": 512,
+      "type": "string"
+    },
+    "taxonomy": {
+      "maxLength": 64,
+      "type": "string"
+    }
+  },
+  "title": "Category",
+  "x-foyu-version": "canonical/1.0"
+}

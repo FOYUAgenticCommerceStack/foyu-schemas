@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/Claim.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "kind",
+    "value",
+    "source",
+    "checkable"
+  ],
+  "properties": {
+    "kind": {
+      "anyOf": [
+        {
+          "const": "brand",
+          "type": "string"
+        },
+        {
+          "const": "origin_country",
+          "type": "string"
+        },
+        {
+          "const": "material",
+          "type": "string"
+        },
+        {
+          "const": "condition",
+          "type": "string"
+        },
+        {
+          "const": "certification",
+          "type": "string"
+        },
+        {
+          "const": "warranty_months",
+          "type": "string"
+        },
+        {
+          "const": "returns_days",
+          "type": "string"
+        },
+        {
+          "const": "ships_from",
+          "type": "string"
+        },
+        {
+          "const": "age_restricted",
+          "type": "string"
+        },
+        {
+          "const": "authentic",
+          "type": "string"
+        },
+        {
+          "const": "custom",
+          "type": "string"
+        }
+      ]
+    },
+    "value": {
+      "anyOf": [
+        {
+          "maxLength": 512,
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "source": {
+      "anyOf": [
+        {
+          "const": "merchant",
+          "type": "string"
+        },
+        {
+          "const": "foyu_verify",
+          "type": "string"
+        }
+      ]
+    },
+    "checkable": {
+      "type": "boolean"
+    },
+    "verifiedAt": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "title": "Claim",
+  "x-foyu-version": "canonical/1.0"
+}

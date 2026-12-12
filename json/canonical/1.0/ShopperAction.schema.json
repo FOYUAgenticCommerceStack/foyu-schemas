@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/canonical/1.0/ShopperAction.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "type": {
+      "anyOf": [
+        {
+          "const": "approve_in_foyu",
+          "type": "string"
+        },
+        {
+          "const": "authenticate_3ds",
+          "type": "string"
+        },
+        {
+          "const": "verify_identity",
+          "type": "string"
+        },
+        {
+          "const": "continue_at_merchant",
+          "type": "string"
+        },
+        {
+          "const": "accept_terms",
+          "type": "string"
+        }
+      ]
+    },
+    "url": {
+      "format": "uri",
+      "maxLength": 4096,
+      "type": "string"
+    },
+    "reference": {
+      "maxLength": 2048,
+      "type": "string"
+    },
+    "expiresAt": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "title": "ShopperAction",
+  "x-foyu-version": "canonical/1.0"
+}

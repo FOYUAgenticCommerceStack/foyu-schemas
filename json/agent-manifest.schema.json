@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.foyu.ai/agent-manifest.schema.json",
+  "title": "AgentManifest",
+  "description": "What a developer agent does, what it needs and what it charges per result. Extra fields are allowed.",
+  "type": "object",
+  "required": ["name", "developer", "inputs", "result", "price_per_result"],
+  "properties": {
+    "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "developer": { "type": "string", "pattern": "^did:" },
+    "inputs": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string" } },
+    "result": { "type": "object", "minProperties": 1 },
+    "price_per_result": {
+      "type": "object",
+      "required": ["value", "currency", "charged_on"],
+      "properties": {
+        "value": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "charged_on": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "certifications": { "type": "array", "items": { "type": "string" } }
+  }
+}
