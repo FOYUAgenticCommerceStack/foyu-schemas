@@ -1,4 +1,4 @@
-import type { StorePassport } from "./bargain.js";
+import type { StorePassport } from "./passport.js";
 
 // Agentic Mini-Stores and Mini-Programs (29 Nov 2026): the storefront a store or programme shows shoppers, and the
 // storefront manager that keeps it in order in the background.

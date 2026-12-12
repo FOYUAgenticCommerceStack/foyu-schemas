@@ -1,4 +1,4 @@
-import type { StorePassport } from "./bargain.js";
+import type { StorePassport } from "./passport.js";
 
 // Just-in-time UI (G8, 30 Nov 2026): a small view composed for one decision, on top of the agent-ready static pages
 // (storefronts, Mini-Store cards). Three layers:

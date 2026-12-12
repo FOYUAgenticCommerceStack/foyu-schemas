@@ -94,3 +94,4 @@ export * from "./categories.js";
 export * from "./events.js";
 export * from "./registry.js";
 export * from "./declared-manifest.js";
+export type { StorePassport } from "./passport.js";
