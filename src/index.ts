@@ -54,6 +54,7 @@ function describe(errors: ErrorObject[] | null | undefined): string[] {
 
 /** Validate a document against one of the FOYU data contracts. */
 export function validate(name: SchemaName, doc: unknown): ValidationResult {
+  if (!Object.hasOwn(files, name)) return { ok: false, errors: [`unknown contract ${name}; validate knows ${Object.keys(files).join(", ")}${CANONICAL_NAMES.includes(name) ? `. ${name} is a canonical object: use validateCanonical` : ""}`] };
   const v = validatorFor(name);
   const ok = v(doc) as boolean;
   return { ok, errors: ok ? [] : describe(v.errors) };

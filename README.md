@@ -14,15 +14,17 @@
 | StoreManifest | What an agent needs to know about a store: catalogue, delivery zones, returns, service levels | `json/store-manifest.schema.json` |
 | ProductGraph | Products, versions and offers, keyed by GTIN | `json/product-graph.schema.json` |
 | ShopperVault | Everything FOYU holds about one shopper, exportable as documented JSON | `json/shopper-vault.schema.json` |
-| Money | An amount in minor units and a currency | `json/money.schema.json` |
+| Money | An amount in major units (`180.5` is S$180.50) and a currency, as people sign it in mandates, offers and manifests. The FOYU API and the canonical model use whole minor units instead (`amountMinor: 18050`) | `json/money.schema.json` |
 | Canonical model 1.0 | Cart, Order, Agent, Mandate, Product and the other objects every agent protocol is mapped to | `json/canonical/1.0/` |
 | Events | Every event type FOYU writes, with a schema and a version | `registry.json`, `src/events.ts` |
 
 ## Use it
 
 ```bash
-npm install @foyu/schemas
+npm install github:FOYUAgenticCommerceStack/foyu-schemas
 ```
+
+The package is not on npm yet, so npm fetches it from GitHub and builds it as it installs. It needs Node 22 or later.
 
 ```ts
 import { validate, validateCanonical } from "@foyu/schemas";
@@ -33,7 +35,7 @@ const result = validate("Offer", offer);
 validateCanonical("Cart", cart);
 ```
 
-Not on npm yet: until it is, clone this repository and run `npm install && npm test`. Python users can validate the files in `json/` with any JSON Schema 2020-12 library.
+`validate` knows the signed contracts (IntentMandate, Offer, AgentManifest, ProductGraph, StoreManifest, ShopperVault); `validateCanonical` knows the canonical objects (Cart, Order, Mandate and the others in `CANONICAL_NAMES`). Python users can validate the files in `json/` with any JSON Schema 2020-12 library.
 
 ## Versions and compatibility
 
