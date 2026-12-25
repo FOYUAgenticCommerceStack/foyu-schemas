@@ -42,6 +42,9 @@ function validatorFor(name: SchemaName): ValidateFunction {
   return v;
 }
 
+/** The JSON Schema of a contract, as published: a fresh copy each time. */
+export const schemaOf = (name: SchemaName) => load(files[name]) as Record<string, unknown>;
+
 export interface ValidationResult {
   ok: boolean;
   /** Plain-language error lines, empty when ok is true. */
@@ -95,4 +98,5 @@ export * from "./categories.js";
 export * from "./events.js";
 export * from "./registry.js";
 export * from "./declared-manifest.js";
+export * from "./agent-manifest.js";
 export type { StorePassport } from "./passport.js";

@@ -2,23 +2,334 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.foyu.ai/agent-manifest.schema.json",
   "title": "AgentManifest",
-  "description": "What a developer agent does, what it needs and what it charges per result. Extra fields are allowed.",
+  "description": "The one format that describes an agent to FOYU: what the developer submits, what check_agent_manifest checks, and what the Agent Store lists. An agent either runs on FOYU Trust skills (actions and result), or is the developer's own and says whom it works for (works_for, description, job, abilities). A field that is not listed here is refused. Two things only the live check can tell: whether each ability is on today's list for that side, and whether the agent presents itself as a person.",
   "type": "object",
-  "required": ["name", "developer", "inputs", "result", "price_per_result"],
+  "required": [
+    "name"
+  ],
+  "additionalProperties": false,
   "properties": {
-    "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
-    "developer": { "type": "string", "pattern": "^did:" },
-    "inputs": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string" } },
-    "result": { "type": "object", "minProperties": 1 },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "minLength": 3,
+      "maxLength": 40,
+      "description": "3 to 40 lowercase letters, digits or single hyphens between them. Unique in the Agent Store."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 280,
+      "description": "What the agent does for its owner, up to 280 characters. An agent always says it is an agent."
+    },
+    "developer": {
+      "type": "string",
+      "pattern": "^did:",
+      "description": "The developer's id. FOYU sets it from the account that submits; leave it out."
+    },
+    "result": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "What the agent returns, for example {\"type\": \"Proposal\"}."
+    },
+    "inputs": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "What the agent takes in, name to type. For readers; FOYU does not act on it."
+    },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "search_offers",
+          "request_quote",
+          "propose",
+          "place_order",
+          "watch_price",
+          "read_saved_items"
+        ]
+      },
+      "description": "What the agent may do. place_order needs requires_limits: true."
+    },
+    "requires_limits": {
+      "type": "boolean",
+      "description": "True when a person's signed limits are checked at run time."
+    },
+    "skills": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "restock",
+          "price_watch",
+          "quote_reply",
+          "case_first_reply",
+          "catalogue_check",
+          "deal_closer",
+          "weekly_report"
+        ]
+      },
+      "description": "The FOYU Trust skills the agent runs on. The safety check needs at least one."
+    },
+    "data": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60,
+        "not": {
+          "type": "string",
+          "pattern": "[Cc][Aa][Rr][Dd]|[Bb][Aa][Nn][Kk]|[Pp][Aa][Ss][Ss][Ww][Oo][Rr][Dd]|(^|[^A-Za-z])[Pp][Ii][Nn][Ss]?([^A-Za-z]|$)"
+        }
+      },
+      "description": "The data the agent asks for, for example saved_items. Card numbers, bank details, passwords and PINs are never available to agents."
+    },
     "price_per_result": {
       "type": "object",
-      "required": ["value", "currency", "charged_on"],
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false,
       "properties": {
-        "value": { "type": "number", "minimum": 0 },
-        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
-        "charged_on": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
-      }
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 50,
+          "description": "In major units, 0 to 50."
+        },
+        "currency": {
+          "const": "SGD",
+          "description": "SGD, the only currency fees are charged in. Left out means SGD."
+        },
+        "charged_on": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The results that are charged, for example order_placed."
+        }
+      },
+      "description": "The fee per successful result. Left out means free."
     },
-    "certifications": { "type": "array", "items": { "type": "string" } }
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "For readers. FOYU does not act on it: a certificate counts only when FOYU's safety check signed it."
+    },
+    "works_for": {
+      "enum": [
+        "shopper",
+        "store",
+        "programme"
+      ],
+      "description": "An agent of your own: the one side it works for."
+    },
+    "job": {
+      "type": "string",
+      "pattern": "\\S[\\s\\S]{38,}\\S",
+      "maxLength": 4000,
+      "description": "Its instructions in plain words, 40 to 4000 characters."
+    },
+    "abilities": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z_]{3,40}$"
+      },
+      "description": "1 to 12 abilities from GET /v1/developer/agents/own, at least one that looks something up or prepares something."
+    },
+    "seat": {
+      "type": "string",
+      "pattern": "^[a-z_]{3,30}$",
+      "description": "The open job from the gap cards it applies for."
+    },
+    "every_hours": {
+      "type": "integer",
+      "minimum": 24,
+      "maximum": 720,
+      "description": "Hours between runs, 24 to 720."
+    },
+    "examples": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "ask",
+          "expects"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ask": {
+            "type": "string",
+            "pattern": "\\S[\\s\\S]{8,}\\S",
+            "maxLength": 240
+          },
+          "expects": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "pattern": "\\S[\\s\\S]*\\S",
+              "maxLength": 80
+            }
+          }
+        }
+      },
+      "description": "3 to 5 tests in the test world: ask (a request) and expects (1 to 5 pieces of text the answer must hold). Needed unless it applies for a seat."
+    },
+    "runs_at": {
+      "type": "string",
+      "pattern": "^https://[A-Za-z0-9.-]{3,100}(:443)?(/[^?#\\s]*)?$",
+      "maxLength": 200,
+      "description": "A public https address, when the agent thinks on your own computer. Needs public_key."
+    },
+    "public_key": {
+      "type": "object",
+      "required": [
+        "kty",
+        "crv",
+        "x"
+      ],
+      "properties": {
+        "kty": {
+          "const": "OKP"
+        },
+        "crv": {
+          "const": "Ed25519"
+        },
+        "x": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "d": false
+      },
+      "description": "The agent's Ed25519 public key as a JWK. Never send the private part (d)."
+    }
+  },
+  "dependentRequired": {
+    "job": [
+      "works_for"
+    ],
+    "abilities": [
+      "works_for"
+    ],
+    "seat": [
+      "works_for"
+    ],
+    "every_hours": [
+      "works_for"
+    ],
+    "examples": [
+      "works_for"
+    ],
+    "runs_at": [
+      "works_for",
+      "public_key"
+    ],
+    "public_key": [
+      "works_for",
+      "runs_at"
+    ]
+  },
+  "if": {
+    "required": [
+      "works_for"
+    ],
+    "type": "object",
+    "properties": {
+      "works_for": true
+    }
+  },
+  "then": {
+    "required": [
+      "description",
+      "job",
+      "abilities"
+    ],
+    "properties": {
+      "description": {
+        "pattern": "\\S[\\s\\S]{8,}\\S",
+        "type": "string"
+      },
+      "actions": false,
+      "skills": false,
+      "requires_limits": false,
+      "data": false,
+      "job": true,
+      "abilities": true
+    },
+    "anyOf": [
+      {
+        "required": [
+          "seat"
+        ],
+        "type": "object",
+        "properties": {
+          "seat": true
+        }
+      },
+      {
+        "required": [
+          "examples"
+        ],
+        "type": "object",
+        "properties": {
+          "examples": true
+        }
+      }
+    ],
+    "type": "object"
+  },
+  "else": {
+    "required": [
+      "actions",
+      "result"
+    ],
+    "if": {
+      "required": [
+        "actions"
+      ],
+      "properties": {
+        "actions": {
+          "type": "array",
+          "contains": {
+            "const": "place_order"
+          }
+        }
+      },
+      "type": "object"
+    },
+    "then": {
+      "required": [
+        "requires_limits"
+      ],
+      "properties": {
+        "requires_limits": {
+          "const": true
+        }
+      },
+      "type": "object"
+    },
+    "type": "object",
+    "properties": {
+      "actions": true,
+      "result": true
+    }
   }
 }

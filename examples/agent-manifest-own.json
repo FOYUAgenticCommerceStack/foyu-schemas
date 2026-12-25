@@ -1,0 +1,31 @@
+{
+  "name": "miss-finder",
+  "description": "Tells a store what people search for and do not find.",
+  "works_for": "store",
+  "job": "Look at the searches that found nothing and tell the owner the most wanted one, with nothing made up.",
+  "abilities": [
+    "unmet_needs",
+    "notify_owner"
+  ],
+  "every_hours": 168,
+  "examples": [
+    {
+      "ask": "What do people miss?",
+      "expects": [
+        "oat milk"
+      ]
+    },
+    {
+      "ask": "What is missing this month?",
+      "expects": [
+        "oat milk"
+      ]
+    },
+    {
+      "ask": "Which searches found nothing?",
+      "expects": [
+        "oat milk"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,29 @@
-{ "name": "authenticity-check", "developer": "did:web:dev.example",
-  "inputs": {"offer": "Offer", "images": "optional"}, "result": {"verdict":
-  ["authentic","counterfeit","uncertain"], "evidence": "url[]"},
-  "price_per_result": {"value": 0.50, "currency": "USD", "charged_on": ["authentic",
-  "counterfeit"]}, "certifications": ["eval:offer-extraction>=0.95", "security:v1"] }
+{
+  "name": "price-watcher",
+  "description": "Watches a saved item and proposes it when the price drops below the shopper's target.",
+  "skills": [
+    "price_watch"
+  ],
+  "actions": [
+    "read_saved_items",
+    "watch_price",
+    "propose"
+  ],
+  "data": [
+    "saved_items"
+  ],
+  "inputs": {
+    "item": "saved item",
+    "target": "amount in minor units"
+  },
+  "result": {
+    "type": "Proposal"
+  },
+  "price_per_result": {
+    "value": 0.2,
+    "currency": "SGD",
+    "charged_on": [
+      "order_placed"
+    ]
+  }
+}
