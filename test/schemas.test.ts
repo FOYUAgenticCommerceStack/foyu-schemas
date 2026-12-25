@@ -123,3 +123,10 @@ describe("IntentMandate family block (allowance and care agents)", () => {
     expect(validate("IntentMandate", b).ok).toBe(false);
   });
 });
+
+describe("validate with a name it does not know", () => {
+  it("answers in words, and points a canonical object to validateCanonical", () => {
+    expect(validate("Cart" as never, {})).toMatchObject({ ok: false, errors: [expect.stringContaining("validateCanonical")] });
+    expect(validate("Nope" as never, {}).errors[0]).toContain("IntentMandate");
+  });
+});

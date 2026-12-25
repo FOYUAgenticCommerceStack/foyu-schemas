@@ -12,5 +12,11 @@ jobs:
         with: { node-version: 22 }
       - run: npm install
       - run: npm test
+      - name: Installs from GitHub and imports, as the README says
+        run: |
+          git config --global --add safe.directory '*'
+          mkdir /tmp/try && cd /tmp/try && npm init -y >/dev/null
+          npm install "git+file://$GITHUB_WORKSPACE#$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
+          node --input-type=module -e "const m = await import('@foyu/schemas'); if (m.validate('Offer', {}).ok) process.exit(1)"
       - name: Registry is current
         run: node scripts/registry.mjs check
