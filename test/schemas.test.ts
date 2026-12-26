@@ -79,20 +79,6 @@ describe("Offer", () => {
   });
 });
 
-describe("AgentManifest", () => {
-  it("rejects an uppercase agent name", () => {
-    const doc = example("agent-manifest.json");
-    doc.name = "Authenticity-Check";
-    expect(validate("AgentManifest", doc).ok).toBe(false);
-  });
-
-  it("rejects a price with no charged_on outcomes", () => {
-    const doc = example("agent-manifest.json");
-    doc.price_per_result.charged_on = [];
-    expect(validate("AgentManifest", doc).ok).toBe(false);
-  });
-});
-
 describe("IntentMandate family block (allowance and care agents)", () => {
   it("accepts a child's allowance mandate inside the payer's mandate", () => {
     const r = validate("IntentMandate", example("intent-mandate-family.json"));

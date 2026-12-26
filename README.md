@@ -10,7 +10,7 @@
 |---|---|---|
 | IntentMandate | What a person lets an agent do, signed by that person: budgets, categories, stores, expiry; optional family allowance or care block | `json/intent-mandate.schema.json` |
 | Offer | A store's signed offer for one item: price, stock, delivery, returns, validity | `json/offer.schema.json` |
-| AgentManifest | What a developer's agent does, what it needs and what it charges per result | `json/agent-manifest.schema.json` |
+| AgentManifest | The one format that describes an agent to FOYU: what it does, which data it asks for, what it returns and what it charges per result. The live manifest check and the submit route run this schema | `json/agent-manifest.schema.json` |
 | StoreManifest | What an agent needs to know about a store: catalogue, delivery zones, returns, service levels | `json/store-manifest.schema.json` |
 | ProductGraph | Products, versions and offers, keyed by GTIN | `json/product-graph.schema.json` |
 | ShopperVault | Everything FOYU holds about one shopper, exportable as documented JSON | `json/shopper-vault.schema.json` |
@@ -29,13 +29,49 @@ The package is not on npm yet, so npm fetches it from GitHub and builds it as it
 ```ts
 import { validate, validateCanonical } from "@foyu/schemas";
 
-const result = validate("Offer", offer);
-// result.ok is true or false; result.errors lists plain-language reasons
+const manifest = validate("AgentManifest", { name: "price-watcher", actions: ["watch_price"], result: { type: "alert" } });
+console.log(manifest.ok); // true
 
-validateCanonical("Cart", cart);
+const cart = validateCanonical("Cart", { id: "cart_1" });
+console.log(cart.ok, cart.errors); // false, and what is missing, in plain words
 ```
 
-`validate` knows the signed contracts (IntentMandate, Offer, AgentManifest, ProductGraph, StoreManifest, ShopperVault); `validateCanonical` knows the canonical objects (Cart, Order, Mandate and the others in `CANONICAL_NAMES`). Python users can validate the files in `json/` with any JSON Schema 2020-12 library.
+`validate` knows the signed contracts (IntentMandate, Offer, AgentManifest, ProductGraph, StoreManifest, ShopperVault); `validateCanonical` knows the canonical objects (Cart, Order, Mandate and the others in `CANONICAL_NAMES`).
+
+In Python, any JSON Schema 2020-12 library reads the files in `json/`. Some contracts point to `money.schema.json`, so
+register that file first:
+
+```python
+# git clone https://github.com/FOYUAgenticCommerceStack/foyu-schemas && cd foyu-schemas
+# pip install jsonschema
+import json
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
+
+load = lambda name: json.loads(Path("json", name).read_text(encoding="utf-8"))
+money = load("money.schema.json")
+registry = Registry().with_resource(money["$id"], Resource.from_contents(money))
+
+manifest = json.loads(Path("examples/agent-manifest.json").read_text(encoding="utf-8"))
+validator = Draft202012Validator(load("agent-manifest.schema.json"), registry=registry)
+print([error.message for error in validator.iter_errors(manifest)])  # []
+```
+
+For an agent manifest, `agentManifestProblems` says what to write in each field that is wrong, in the words the live check uses:
+
+```ts
+import { agentManifestProblems } from "@foyu/schemas";
+
+agentManifestProblems({ name: "price-watcher", actions: ["watch_price"], result: { type: "alert" } });
+// []
+
+agentManifestProblems({ name: "price-watcher", actions: ["place_order"], result: { type: "Order" } });
+// ["requires_limits: must be true for an agent with the place_order action, so a person's limits are checked at run time"]
+```
+
+Examples of both kinds of agent are in `examples/agent-manifest.json` (runs on FOYU's skills) and `examples/agent-manifest-own.json` (a developer's own agent).
 
 ## Versions and compatibility
 
@@ -64,7 +100,7 @@ The code comments cite these short names:
 
 ## Related
 
-- [foyu-agent-spec](https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec): the rules for FOYU agents and a run-record verifier
+- [foyu-agent-spec](https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec): the rules for FOYU agents, the setup an agent runs with, and a run-record verifier
 - [foyu-openapi](https://github.com/FOYUAgenticCommerceStack/foyu-openapi): the FOYU API description
 
 ## Licence
